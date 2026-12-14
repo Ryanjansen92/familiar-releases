@@ -1,16 +1,16 @@
 # Connect your AI app to Familiar: the full setup guide
 
-> The in-app **MCP Setup Wizard** (Module Settings → Familiar → the **MCP / Subs** tab) shows these same steps with your secret already filled in; this guide is the linkable, printable, give-it-to-your-AI version. Vendor navigation labels and commands verified against official docs 2026-08-24, Muse Code 2026-10-01 (sources listed at the bottom); app menus change often, so if a label differs slightly on your machine, look for the closest match.
+> The **AI apps** tab in Familiar's settings (Module Settings → Familiar) shows these same steps with your secret already filled in; this guide is the linkable, printable, give-it-to-your-AI version. Before this release the tab was called **MCP / Subs**. Vendor navigation labels and commands verified against official docs 2026-08-24, Muse Code 2026-10-01, re-read for Claude, ChatGPT / Codex, Antigravity, Grok Build and Muse Code on 2026-11-22, and for Claude Desktop, Antigravity and Grok Build again on 2026-12-02 (sources listed at the bottom); app menus change often, so if a label differs slightly on your machine, look for the closest match.
 
-**What you'll get:** your Claude, ChatGPT, Google, or SuperGrok subscription, or your Meta account in Muse Code, driving your Foundry game through Familiar's 237 tools. The AI itself needs no API key; voice, images and other media still need their own provider keys ([What works where](#what-works-where)). Claude Desktop and apps Familiar doesn't recognize start with [a smaller set](#which-tools-your-app-loads) that leaves those media tools out until one `FAMILIAR_TOOL_BUNDLES` line brings them in; the built-in chat and the on-demand apps in this guide have them without it.
+**What you'll get:** your Claude, ChatGPT, Google, or Grok subscription, or your Meta account in Muse Code, driving your Foundry game through Familiar's 245 tools. The AI itself needs no API key; voice, images and other media still need their own provider keys ([What works where](#what-works-where)). Claude Desktop and apps Familiar doesn't recognize start with [a smaller set](#which-tools-your-app-loads) that leaves those media tools out until one `FAMILIAR_TOOL_BUNDLES` line brings them in; the built-in chat and the on-demand apps in this guide have them without it.
 
 **How it works, in one paragraph.** Familiar ships a small helper program (the npm package `familiar-vtt`) that connects your AI app to your Foundry world. You never start it yourself. You tell your AI app about it once, and the app starts and stops it automatically from then on. The setup below is exactly that one-time introduction.
 
-**Three ways to get through this guide:**
+**Three ways to get through this guide.** Pick your app on the AI apps tab: its card opens with a quick-start box that holds the fastest route for that app and the live connection status, so you see the moment your app connects. Once it is connected, the box says "Nothing left to set up" and shows the question to try it with.
 
-1. **Do it yourself.** Pick your app's section below and follow it step by step. Muse Code is the last one, Part 13.
-2. **Let an AI talk you through it.** Every wizard card has a **Copy help prompt** button: paste that prompt into any AI chat (the free web ChatGPT or Claude is fine) and it walks you through these same steps, with your values filled in. You can also paste this whole guide into a chat and ask for help.
-3. **Let an AI do it for you.** The Claude Code, Codex CLI, and Grok Build wizard cards have a **Copy setup prompt** button. Install the app and sign in first (that part stays yours), then paste that prompt into the app itself: it checks your setup, runs the registration command, and verifies, asking your approval along the way. This only works in a normal session on your own computer, not in a cloud or sandboxed one; if it can't run the commands there, it stops and sends you back to your wizard card and its **Copy help prompt** button.
+1. **Let the app do it.** On Claude Code, Codex CLI and Grok Build the quick-start button is **Copy setup prompt**. Install the app and sign in first (that part stays yours), then paste the prompt into the app itself: it adds Familiar, checks the connection, and says what each command does before it runs it. If the app's own safety check or sandbox stops a step, it tells you which one and waits: reply "yes, run that command", or run it yourself. In a session that can't run commands, or that runs in the cloud or on another computer, it stops and sends you back to your card.
+2. **Let an AI talk you through it.** On the other cards the quick-start button is **Copy help prompt** (the three cards above have it too, for when the app isn't installed yet). Paste that prompt into any AI chat, the free web ChatGPT or Claude included, and it walks you through these same steps with your values filled in. You do the typing and clicking. You can also paste this whole guide into a chat and ask for help.
+3. **Do it yourself.** Below the quick-start box, every card holds its steps under **Set it up yourself**: folded on the three cards whose app sets itself up, open on the others, and folded on any card once its app is connected. This guide has the same steps per app below. Muse Code is the last one, Part 13.
 
 Still stuck after that? Ask in [Discord](https://familiarvtt.com/discord). That's what it's for.
 
@@ -37,7 +37,7 @@ Your subscription pays for the AI's thinking, not for the voices, pictures or mu
 - **Sound effects and music:** sound effects reuse an ElevenLabs voice key or a fal.ai image key; music takes an ElevenLabs key (paid plan), a fal.ai image key, or a NanoGPT or OpenRouter key.
 - **Images and video:** the Image tab's key. Video runs when that tab's provider is fal.ai.
 - **Live transcription (built-in chat only):** the Transcription tab's key (Gladia, Deepgram or AssemblyAI).
-- **Automatic session recaps and memory:** these run in the background on the Chat tab's key or your Local / Custom server. With only a subscription, they don't run.
+- **Automatic session recaps and memory:** these run in the background on the Chat tab's key or your Local / Custom server. With only a subscription, your app writes the recap itself when Familiar asks it to or when you wrap up the session (Claude Desktop needs `knowledge` [swapped into its tools](#which-tools-your-app-loads) first), and the memory waits until you ask your app to save it.
 - **Notes vault:** no AI key at all, only the token and address of Obsidian's Local REST API plugin.
 
 Keys are saved per browser, not per world, so enter them in the browser you run Foundry in as GM. What each of these costs, and which route to pick: [MCP vs API: which to choose](https://familiarvtt.com/guides/mcp-vs-api). To run the AI with no subscription and no bill: [local models](https://familiarvtt.com/guides/local-models).
@@ -50,38 +50,40 @@ Use your plan's flagship model or the model just below it. A combat turn is a ch
 
 ### Your Table Rules
 
-Your Table Rules (System Rules tab) reach your app too: Familiar's instructions tell it to read them with `get-world-info` when a session starts. So don't copy them into your app's own instructions. The Core Prompt Override on the same tab, and the Chat tab's reply length, shape only the built-in chat.
+Your Table Rules (System Rules tab) reach your app too: Familiar's instructions tell it to read them with `get-world-info` when a session starts. So don't copy them into your app's own instructions. Your notes for every guide, on the same tab, reach it too, under each writing guide `get-craft-guide` returns. Edits to Familiar's prompt on the same tab, and the Chat tab's reply length, shape only the built-in chat.
 
 ### Playing solo
 
 Solo mode reaches your app the same way: once you switch the table to Familiar on the Solo & Co-op tab, `get-world-info` tells your app that it runs the table and which characters you play, or asks it to check with you if you haven't picked one yet.
 
+When your AI app runs the game, the session recap is written from Foundry's public chat: what your app posts there, the dice rolled in the open, and what players type. A story told only in your app's own conversation stays there, so to keep it in the recap, let your app post its narration to Foundry's chat.
+
 ### Which tools your app loads
 
 Most apps load every Familiar tool. Claude Desktop, and any app Familiar doesn't recognize, load a smaller set so they stay within Claude Desktop's tool limit.
 
-- **Every tool:** Claude Code, Codex CLI and the ChatGPT app's Codex tab, Antigravity CLI and the Antigravity 2.0 desktop app (Part 7), Grok Build, Muse Code (Part 13).
+- **Every tool:** Claude Code, Codex CLI and the ChatGPT app's Codex tab, Antigravity CLI and the Antigravity App (Part 7), Grok Build, Muse Code (Part 13).
 - **A few to start, more as needed:** the standalone Antigravity IDE (Part 7).
 - **A smaller set:** Claude Desktop and unrecognized apps load the basics (dice, world, chat, characters, compendium) plus combat, combat automation, scenes and character editing, and leave everything else out, for example images (`image-generation`), voice (`voice-generation`), knowledge and memory (`knowledge`), macros (`macros`), journals (`journals`), the notes vault (`notes-vault`), Studio (`studio`) and campaign creation (`creation`). Ask the AI to list the tool bundles to see every id.
 
-To add bundles back, list their ids in `FAMILIAR_TOOL_BUNDLES` next to `FAMILIAR_WS_SECRET` in your app's config (comma-separated; `all` adds every bundle), keep the entries already in that `env` block, then fully quit and reopen the app:
+To add bundles back in an app Familiar doesn't recognize, list their ids in `FAMILIAR_TOOL_BUNDLES` next to `FAMILIAR_WS_SECRET` in your app's config (comma-separated; `all` adds every bundle), keep the entries already in that `env` block, then fully quit and reopen the app:
 
 ```json
 "env": { "FAMILIAR_WS_SECRET": "<your secret>", "FAMILIAR_TOOL_BUNDLES": "voice-generation,image-generation" }
 ```
 
-On Claude Desktop, swap rather than add, because it can drop tools from a long list: start the value with `only:` and it loads the basics plus exactly the bundles you name, for example `"only:combat,combat-ai,scenes,voice-generation"` (voice in place of character editing). Asking the AI to switch a bundle on mid-session only works in apps that refresh their tool list (Claude Code and the standalone Antigravity IDE); everywhere else, use the setting above. A bundle your app leaves out still works in the built-in chat and the table chat.
+On Claude Desktop, swap rather than add, because it can drop tools from a long list: start the value with `only:` and it loads the basics plus exactly the bundles you name, for example `"only:combat,combat-ai,scenes,voice-generation"` (voice in place of character editing). Asking the AI to switch a bundle on mid-session only works in apps that refresh their tool list (Claude Code and the standalone Antigravity IDE), and a bundle switched on that way is gone again after a restart; everywhere else, and to keep a bundle, use the setting above. A bundle your app leaves out still works in the built-in chat and the table chat.
 
 ---
 
 ## Part 1: Before you start
 
 - **Foundry VTT is running** with the Familiar module enabled and your license active.
-- **Find your secret.** Familiar protects the connection with a password called the WebSocket secret. Open **Module Settings → Familiar → the MCP / Subs tab** and click your app's card: the command or config shown there already contains it. Wherever this guide writes `<your secret>`, use that value. Copy from the wizard rather than typing it out.
+- **Find your secret.** Familiar protects the connection with a password called the connection secret. Open **Module Settings → Familiar → the AI apps tab** and pick your app: the command or config on its card already contains the secret. The card covers it with a bar on screen; the eye button next to it shows it, and every copy button copies the real value. Wherever this guide writes `<your secret>`, use that value. Copy it from the card rather than typing it out.
 - **The secret belongs to this world.** Each Foundry world generates its own. If you play in more than one world, either redo the setup per world or give every world the same value via Familiar's **WebSocket Secret** module setting.
 - **Know what the app itself can do.** Claude Code, Codex, Antigravity CLI, Grok Build and Muse Code are coding assistants: besides Familiar's tools, they can read files on your computer and, depending on their settings, edit them and run commands. Start them from a normal terminal (not "Run as administrator") in an ordinary folder, never a system folder. Familiar's helper only listens for your Foundry tab on this computer, protected by your secret, and sends your license key to the license check; it never sends your API keys anywhere. What its tools return goes to your AI app, which sends it to its provider like the rest of your conversation.
 
-**Playing as a player, not the GM.** You can connect your own Claude or ChatGPT subscription too, and it acts for your own character and documents. Familiar's server then runs on your own computer, started by your AI app, and that app sees only what your Foundry user may see. Your GM's **Familiar for Players** switch turns it on or off. You need no license key. Your app's own plan pays for the model, and images or voice, if you set them up, use your own provider keys. Open Familiar's chat window, click the AI Settings gear, and pick your app on the MCP / Subs tab. The setup it shows ends the server's command with one extra argument, `--player`; keep it there. The setup carries your own Foundry user id (`FAMILIAR_PLAYER_USER`), so your server drives only your tab, and, when your world runs on a port other than 3005, that port (`FAMILIAR_WS_PORT`). Keep both as written. After you paste the setup, turn on **Connect my AI app** at the top of the MCP / Subs tab. It stays off until you do. One AI app at a time can use your Familiar server: a second app's helper quits a few seconds after it starts, so close the first app before you start the second. If your GM changes the world's WebSocket secret, copy the setup again. On a hosted game over https, Chrome and Edge ask once whether the page may reach a server on your own computer: click **Allow**. On a plain http address at a public host, Chrome and Edge refuse the connection, so ask your GM for an https address for the game.
+**Playing as a player, not the GM.** You can connect your own Claude or ChatGPT subscription too, and it acts for your own character and documents. Familiar's server then runs on your own computer, started by your AI app, and that app sees only what your Foundry user may see. Your GM's **Familiar for Players** switch turns it on or off. You need no license key. Your app's own plan pays for the model, and images or voice, if you set them up, use your own provider keys. Open Familiar's chat window, click the AI Settings gear, and pick your app on the AI apps tab. The setup it shows ends the server's command with one extra argument, `--player`; keep it there. The setup carries your own Foundry user id (`FAMILIAR_PLAYER_USER`), so your server drives only your tab, and, when your world runs on a port other than 3005, that port (`FAMILIAR_WS_PORT`). Keep both as written. After you paste the setup, turn on **Connect my AI app** at the top of the AI apps tab. It stays off until you do. One AI app at a time can use your Familiar server: a second app's helper quits a few seconds after it starts, so close the first app before you start the second. If your GM changes the world's connection secret, copy the setup again. On a hosted game over https, Chrome and Edge ask once whether the page may reach a server on your own computer: click **Allow**. On a plain http address at a public host, Chrome and Edge refuse the connection, so ask your GM for an https address for the game.
 
 ## Part 2: Install Node.js (all apps need this)
 
@@ -98,7 +100,7 @@ The helper program runs on Node.js, a free program that lets JavaScript run outs
 
 ## Part 3: Claude Code (terminal)
 
-Works with a paid Claude plan (Pro, Max, or Team). The free Claude plan does not include Claude Code.
+Works with a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an Anthropic Console account. The free Claude plan does not include Claude Code.
 
 1. **Install Claude Code.** Open PowerShell (Mac: Terminal) and run:
 
@@ -128,13 +130,13 @@ Works with a paid Claude plan (Pro, Max, or Team). The free Claude plan does not
    claude mcp list
    ```
 
-   **Expected result:** `familiar` with a green `✔ Connected`. The very first check can show `✘ Failed to connect` while the helper program downloads in the background; wait half a minute and run it again. Inside Claude Code, `/mcp` shows the same status, and Familiar's **MCP / Subs** tab now reads "Claude Code: Connected".
+   **Expected result:** `familiar` with a green `✔ Connected`. The very first check can show `✘ Failed to connect` while the helper program downloads in the background; wait half a minute and run it again. Inside Claude Code, `/mcp` shows the same status, and Familiar's **AI apps** tab now reads "Claude Code: Connected".
 
 5. **Play.** With Foundry open, ask Claude Code: *Use Familiar's get-world-info tool.* If it names your world, you're done.
 
 ## Part 4: Codex CLI (terminal)
 
-Works with a ChatGPT account. Paid plans (Plus, Pro, Team) get normal Codex usage; the free plan has a small allowance.
+Every ChatGPT plan includes Codex, Free and Go too. How much you can use it differs per plan.
 
 1. **Install Codex.** Open PowerShell (Mac: Terminal) and run:
 
@@ -180,13 +182,13 @@ Already set up Codex CLI in Part 4? Skip to step 5: the app and the CLI share on
    - **Environment variables** (not the "Environment variable passthrough" list below it): one row with key `FAMILIAR_WS_SECRET` and value `<your secret>`, and on Windows a second row with key `NODE_USE_SYSTEM_CA` and value `1`
    - Leave **Environment variable passthrough** and **Working directory** empty, then click **Save**.
 
-4. **Restart.** The form has no restart button: fully quit the app and reopen it. The first start downloads the helper program in the background, so give it a minute. If the server shows as failed, quit and reopen once more.
+4. **Restart.** If your version shows a **Restart** button after you save, click it; otherwise fully quit the app and reopen it. The first start downloads the helper program in the background, so give it a minute. If the server shows as failed, quit and reopen once more; if it still fails, Part 10 covers a slow first start.
 
 5. **Verify.** Make sure the top-left switcher still says **Codex** (the ChatGPT side can't reach Familiar), start a new conversation, wait a few seconds, and ask: *Use Familiar's get-world-info tool.* If it names your world, you're connected. Add the `AGENTS.md` note from Part 4 step 4 too; both surfaces read the same file.
 
 ## Part 6: Antigravity CLI (terminal)
 
-Works with a Google account; usage limits depend on your Google AI plan.
+Works with a personal Google account, the free plan included (Google names Free, Pro and Ultra); usage limits depend on your plan. A Google Workspace account gets only a small starter quota.
 
 1. **Install the CLI.** Open PowerShell and run:
 
@@ -204,7 +206,17 @@ Works with a Google account; usage limits depend on your Google AI plan.
 
 2. **Sign in.** Open a **new** terminal window (the old one can't see `agy` yet), type `agy` and press Enter. In the "Select login method" menu, choose **1. Google OAuth** and sign in via your browser. Some setups show a code in the browser to paste back into the terminal. After the theme and trust questions, close the terminal window and open a new one for the next step (`Ctrl+C` does not reliably leave `agy`).
 
-3. **Add Familiar.** Your wizard card generates a one-line command that writes the configuration for you, safely merging with anything already there. Copy it from the card and run it in a terminal. **Expected result:** no output at all; the command writes the file and stays quiet. Prefer to do it by hand? Open `~/.gemini/config/mcp_config.json` (Windows: `C:\Users\<you>\.gemini\config\mcp_config.json`), create it if needed, and make sure it contains:
+3. **Add Familiar.** In the new window from step 2, not inside `agy`, run the command from your wizard card. On Windows it looks like this:
+
+   ```
+   agy mcp add --env FAMILIAR_WS_SECRET=<your secret> --env NODE_USE_SYSTEM_CA=1 familiar -- npx.cmd -y familiar-vtt
+   ```
+
+   On Mac and Linux, `npx` instead of `npx.cmd`, and without the `NODE_USE_SYSTEM_CA` part (Windows only; Part 10 explains it). Keep the `--env` parts before the word `familiar`: agy refuses an option that comes after the name. Running the command again later updates the entry instead of adding a second one, and the other servers in the file stay as they are.
+
+   **Expected result:** the line `Added MCP server "familiar" (stdio)`.
+
+   **If agy says it failed to parse the file**, your `mcp_config.json` holds comments, a trailing comma or a typo, and agy changed nothing. Add Familiar by hand then (or whenever you prefer to): open `~/.gemini/config/mcp_config.json` (Windows: `C:\Users\<you>\.gemini\config\mcp_config.json`), create it if needed, and make sure it contains the `"familiar"` entry. A file that already lists other servers keeps them; add the entry inside its `"mcpServers"` block. A new or empty file gets this whole block:
 
    ```json
    {
@@ -224,25 +236,23 @@ Works with a Google account; usage limits depend on your Google AI plan.
 
    **Expected result:** `familiar` listed as a connected server. Then ask: *Use Familiar's get-world-info tool.* If it names your world, you're done. The first time the AI actually uses a Familiar tool, Antigravity asks for approval; allow it.
 
-**If familiar doesn't appear:** an older Antigravity may still read the previous config location, `~/.gemini/antigravity/mcp_config.json`. Put the same block there too.
+## Part 7: Antigravity App (desktop)
 
-## Part 7: Antigravity Editor (desktop IDE)
+The Antigravity App shares its configuration with Antigravity CLI. Did Part 6 already? Familiar is already configured; skip to step 4.
 
-The Editor shares its configuration with Antigravity CLI. Did Part 6 already? Familiar is already configured; skip to step 4.
+1. **Install the app.** Download it from [antigravity.google](https://antigravity.google), install, and sign in with your personal Google account. The standalone Antigravity IDE takes no business account.
 
-1. **Install the Editor.** Download it from [antigravity.google](https://antigravity.google), install, and sign in with your Google account.
+2. **Open the config.** Open **Customizations** (in the sidebar, or under **Settings**, bottom left) and find the **MCP Servers** section under **Installed** (older versions: **Installed MCP Servers**). Click **Open MCP Config** and `mcp_config.json` opens in your editor. If your version shows **Copy Config File Path** there instead, click it and open that file in a text editor. On the standalone Antigravity IDE the route is the Agent panel's **"…"** menu → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
 
-2. **Open the config.** Click **Settings** (bottom left) → **Customizations**, scroll to **Installed MCP Servers** and click **Open MCP Config**. On the standalone Antigravity IDE the route is the Agent panel's **"…"** menu → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
+3. **Paste Familiar's settings.** This file is shared between the Antigravity App and its sibling apps, so it can list their servers. What does it hold now? The card asks the same and shows the box for your answer. If it already lists other servers, delete nothing: click at the end of the `"mcpServers": {` line, press Enter and paste the `"familiar"` entry there (the card's **Copy entry** button gives it). Keep the comma at its end. If it is empty, or shows only `{}`, or its `"mcpServers"` block is empty (`{}`), select everything in the file (Ctrl+A, Mac: Cmd+A), delete it, and paste the whole block from Part 6 step 3. Then save the file (Ctrl+S, Mac: Cmd+S).
 
-3. **Add Familiar.** Add the same `"familiar"` entry from Part 6 step 3. Does the file already list other servers? Press Enter at the end of the line `"mcpServers": {` and paste the entry on the new line (the wizard card's **Copy entry** button gives it with the comma). Is the file new, empty, or its `"mcpServers"` block empty (`{}`)? Paste the whole block. Save.
+4. **Refresh.** Back in the **MCP Servers** section under Customizations, refresh the list: click the refresh icon, or **More actions (⋮) → Restart** next to familiar (standalone IDE: Manage MCP Servers → **Refresh**). If familiar still doesn't appear, fully quit and reopen Antigravity.
 
-4. **Refresh.** Click the refresh icon next to **Installed MCP Servers** (standalone IDE: Manage MCP Servers → **Refresh**). If familiar still doesn't appear, fully quit and reopen Antigravity.
-
-   **Expected result:** `familiar` with a green dot and its tool count, and Familiar's **MCP / Subs** tab reads "Antigravity Editor: Connected". Then start a new conversation and ask: *Use Familiar's get-world-info tool.* If it names your world, you're done.
+   **Expected result:** `familiar` with a green dot and its tool count, and Familiar's **AI apps** tab reads "Antigravity App: Connected". Then start a new conversation and ask: *Use Familiar's get-world-info tool.* If it names your world, you're done.
 
 ## Part 8: Grok Build CLI (terminal)
 
-Works with a SuperGrok subscription from xAI; you sign in with that account, no API key.
+Works with a Grok subscription (at launch, xAI named SuperGrok and X Premium Plus); you sign in with that account, no API key needed.
 
 1. **Install Grok Build.** Open PowerShell and run:
 
@@ -268,7 +278,7 @@ Works with a SuperGrok subscription from xAI; you sign in with that account, no 
 
    On Mac and Linux, `npx` instead of `npx.cmd`, and without the `NODE_USE_SYSTEM_CA` part (Windows only; Part 10 explains it). Running the command again later replaces the entry instead of adding a second one.
 
-   **Expected result:** `grok mcp list` shows `familiar`.
+   **Expected result:** a line confirming that `familiar` was added. Step 4 checks it with `grok mcp doctor familiar`, not `grok mcp list`: Grok also lists the servers it picks up from Claude Code or Cursor, so `familiar` can show there even when this add failed.
 
 4. **Verify.** Run `grok mcp doctor familiar`. It starts the Familiar server once and reports what it found. (Keep the `familiar` at the end: without it, the doctor starts every server Grok knows about, including ones it picked up from other apps.)
 
@@ -292,13 +302,13 @@ hooks = false
 
 ## Part 9: Claude Desktop
 
-Works with a paid Claude plan (Pro, Max, or Team). The simplest app to use, and the heaviest for Familiar: it loads a large fixed tool set at connect. If you also use Claude Code, prefer that.
+Works with your Claude plan. The simplest app to use, and the heaviest for Familiar: it loads a large fixed tool set at connect. If you also use Claude Code, prefer that.
 
 1. **Install the app.** Download it from [claude.ai/download](https://claude.ai/download), install, and sign in. **Node.js from Part 2 is still required**; the app does not bring its own for this kind of server.
 
-2. **Open the config file.** Click your profile icon (Mac: the Claude menu bar) → **Settings → Developer → Edit Config**. The file `claude_desktop_config.json` opens in your editor.
+2. **Open the config file.** Make sure Claude Desktop is up to date first: older versions cannot start Familiar on Windows. Then click your profile icon (bottom-left) → **Settings** (Mac: click Claude in the menu bar → **Settings**). Depending on your version, go to **Developer** and click **Edit Config**, or to **Desktop app → Manage** (next to Extensions) → **Local MCP servers**. Either way, the file to open is named `claude_desktop_config.json`.
 
-3. **Add Familiar.** If the file is new or empty, replace its contents with:
+3. **Paste Familiar's settings.** What does the file hold now? The card asks the same and shows the box for your answer. If it is empty, or shows only `{}`, select everything in the file (Ctrl+A, Mac: Cmd+A), delete it, and paste this:
 
    ```json
    {
@@ -312,13 +322,15 @@ Works with a paid Claude plan (Pro, Max, or Team). The simplest app to use, and 
    }
    ```
 
-   On Mac, `"npx"` instead of `"npx.cmd"`, and leave the `NODE_USE_SYSTEM_CA` entry out (Windows only; Part 10 explains it). Already have other servers in the file? Add only the `"familiar"` entry: press Enter at the end of the line `"mcpServers": {` and paste it on the new line. The wizard card has a copy button for that entry alone, comma included.
+   On Mac, `"npx"` instead of `"npx.cmd"`, and leave the `NODE_USE_SYSTEM_CA` entry out (Windows only; Part 10 explains it). If the file already lists other servers, delete nothing: click at the end of the `"mcpServers": {` line, press Enter and paste only the `"familiar"` entry there (the card's **Copy entry** button gives it). Keep the comma at its end. Then save the file (Ctrl+S, Mac: Cmd+S).
 
-4. **Restart.** Quit Claude Desktop completely (Windows: also right-click the tray icon and quit there; Mac: press Cmd+Q, closing the window leaves it running) and reopen it. The first start downloads the helper program, so give it a minute.
+4. **Restart.** Quit Claude Desktop completely (Windows: right-click its tray icon and choose Quit; Mac: press Cmd+Q, closing the window leaves it running) and reopen it. The first start downloads the helper program, so give it a minute.
 
-5. **Verify.** Back in **Settings → Developer**, familiar shows as **running** (the **+** button under the chat box lists it under Connectors too). Then ask: *Use Familiar's get-world-info tool.* If it names your world, you're done.
+5. **Verify.** Click the **+** button under the chat box and choose **Connectors**: **familiar** should be listed there (Settings lists it too: under Developer, or under Desktop app → Manage, next to Extensions). Then ask: *Use Familiar's get-world-info tool.* If it names your world, you're done.
 
 **To browse your generated art from Desktop**, add `"FAMILIAR_TOOL_BUNDLES": "only:combat,combat-ai,scenes,studio"` next to `FAMILIAR_WS_SECRET` in the config above and restart the app. That swaps Studio in for character editing, so Desktop stays within its tool limit. [Which tools your app loads](#which-tools-your-app-loads) lists the other bundles Desktop leaves out.
+
+**To have Desktop keep the session recap**, swap `knowledge` in the same way, for example `"only:combat,combat-ai,scenes,knowledge"`, which leaves character editing out. To make sure it acts on Familiar's nudge, paste this line into your app's own instructions: `When get-world-info shows pendingSessionRecord, write the session recap with get-session-record and save-session-page.`
 
 **Windows only, if familiar never appears:** some Windows installs open one config file but read another. Check whether this file exists and put the same content there: `%LOCALAPPDATA%\Packages\Claude_<random>\LocalCache\Roaming\Claude\claude_desktop_config.json`.
 
@@ -338,7 +350,7 @@ Type `Y` if it asks to confirm, then run the failed command again; it works imme
 
 **"spawn npx ENOENT", or the server never starts on Windows.** Windows needs the server launched as `npx.cmd`, not `npx`, in config files and app forms. The wizard's generated configs already do this. If you typed a config by hand, change `"command": "npx"` to `"command": "npx.cmd"`.
 
-**The server shows "failed" or times out right after setup.** The very first start downloads the `familiar-vtt` package, which can take a minute on a slow connection, and some apps give up sooner than that. Wait a moment and check again; if the app has no retry, fully quit and reopen it once. Impatient? Pre-download it: run `npx -y familiar-vtt` in a terminal. It downloads the package and then stops with a message about `FAMILIAR_WS_SECRET`. That message is expected here (your AI app supplies the secret; a bare terminal doesn't), and the download is what you came for. Codex users can also raise the wait, see the end of Part 4; Grok Build users, the end of Part 8. In Muse Code, `/mcp` says `starting` while it waits and `failed` once the helper has quit.
+**The server shows "failed" or times out right after setup.** The very first start downloads the `familiar-vtt` package, which can take a minute on a slow connection, and some apps give up sooner than that. Wait a moment and check again; if the app has no retry, fully quit and reopen it once. Impatient? Pre-download it: run `npx -y familiar-vtt` in a terminal (if PowerShell says "running scripts is disabled", its fix is above). It downloads the package and then stops with a message about `FAMILIAR_WS_SECRET`. That message is expected here (your AI app supplies the secret; a bare terminal doesn't), and the download is what you came for. Codex users can also raise the wait, see the end of Part 4; Grok Build users, the end of Part 8. In Muse Code, `/mcp` says `starting` while it waits and `failed` once the helper has quit. If it says `withheld: workspace untrusted` instead, Muse Code was started in a folder it doesn't trust yet: quit it, start `muse` again and choose **Trust and continue**.
 
 **It worked before, but broke after a Familiar update.** Your computer may have cached an old version of the helper program. In a terminal, run:
 
@@ -348,7 +360,7 @@ npm cache npx ls
 
 find the entry mentioning `familiar-vtt`, and remove it with `npm cache npx rm <key>`. Then restart your AI app.
 
-**"MCP Server: Not running" in Familiar's settings while your AI app says connected.** These are two different lights: the server row means the helper program, the client row means your app. Give both a few seconds after starting your AI app; Foundry reconnects on its own, even if it was open during setup. Still red after a minute? Click **Reconnect** under the rows, or reload Foundry (F5).
+**"Familiar's server: Not running" in Familiar's settings while your AI app says connected.** These are two different lights: **Familiar's server** is the helper program your AI app starts, and the row under it is your app. Give both a few seconds after starting your AI app; Foundry reconnects on its own, even if it was open during setup. Still red after a minute? Click **Reconnect** under the rows, or reload Foundry (F5).
 
 **`FOUNDRY_DISCONNECTED` on every tool call.** Your app reached Familiar's helper, but no Foundry tab is connected to it as GM. Open your world in one browser tab and log in as the GM; a call can wait a few seconds for that tab before it fails. Still failing? Reload Foundry (F5). A second GM tab shows "Familiar: another Foundry client is already connected to the AI bridge." Close the extra tab.
 
@@ -360,9 +372,9 @@ find the entry mentioning `familiar-vtt`, and remove it with `npm cache npx rm <
 
 **Hosted Foundry (The Forge and friends).** The wizard detects hosted games and adds an extra `FAMILIAR_WS_ALLOWED_ORIGINS` entry to everything it generates; keep that entry when copying values by hand. Your browser also asks once whether the page may reach your local network: click **Allow**. On a plain http address at a public host, Chrome and Edge refuse the connection: open the game over https. Safari can't do this at all; use Chrome, Edge, or Firefox. On a hosted game the image tools answer your AI app with the new picture's web address instead of the picture itself; the image is in Foundry either way.
 
-**Your own Foundry with HTTPS turned on (14.369 and later, Setup → Configuration → SSL Certificate).** Opened as `https://localhost:30000`, it connects with no config change, unless your AI app's config already carries a `FAMILIAR_WS_ALLOWED_ORIGINS` line (a hosted game or a LAN address set it up): then run the MCP Setup Wizard once more from the game you play in and paste its config. Opened at its network address (`https://<address>:30000`), that address is new to the local server, even if the same address worked over http before, so run the wizard once from that page and use the config it generates. Turning HTTPS on changes the page's address, and the browser keeps settings per address, so enter your license key and your API keys once more on the https page; the world's settings stay. At a LAN address (192.168.x.x and the like) Chrome may ask once for local network access; at a public address or a domain name it asks once. Click **Allow** either way. Safari can't reach the local server from any https page; use Chrome, Edge, or Firefox.
+**Your own Foundry with HTTPS turned on (14.369 and later, Setup → Configuration → SSL Certificate).** Opened as `https://localhost:30000`, it connects with no config change, unless your AI app's config already carries a `FAMILIAR_WS_ALLOWED_ORIGINS` line (a hosted game or a LAN address set it up): then copy the setup again from Familiar's AI apps tab in the game you play in and paste it into your AI app. Opened at its network address (`https://<address>:30000`), that address is new to the local server, even if the same address worked over http before, so copy the setup from the AI apps tab on that page and use it. Turning HTTPS on changes the page's address, and the browser keeps settings per address, so enter your license key and your API keys once more on the https page; the world's settings stay. At a LAN address (192.168.x.x and the like) Chrome may ask once for local network access; at a public address or a domain name it asks once. Click **Allow** either way. Safari can't reach the local server from any https page; use Chrome, Edge, or Firefox.
 
-**Familiar says your Foundry login has ended.** Foundry ended this browser's login while your game kept running, so it won't save new files until you log in again. Open your game in a new browser tab and log in there: the first tab keeps running and keeps what it holds. Reloading the first tab also works, but it drops anything Familiar was keeping for you. Nothing on the page shows an ended login. Foundry ends one 24 hours after you log in, when its server restarts, and when another tab of the same browser opens the join screen. That is why Familiar checks before it pays for an image, a sound effect, a music track or a video. If the message says Familiar keeps an image or a sound effect for you, log in from the new tab and repeat the same request. It is saved at no new charge. A message that names a different user means someone logged in as that user in this browser: log in as yourself again, and keep a second login in a private window.
+**Familiar says your Foundry login has ended.** Foundry ended this browser's login while your game kept running, so it won't save new files until you log in again. Open your game in a new browser tab and log in there: the first tab keeps running and keeps what it holds. Reloading the first tab also works, but it drops anything Familiar was keeping for you. Nothing on the page shows an ended login. Foundry ends one 24 hours after you log in, when its server restarts, and when another tab of the same browser opens the join screen. That is why Familiar checks before it pays for an image, a sound effect, a music track or a video. If the message says Familiar keeps an image, a sound effect, a music track or a video for you, log in from the new tab and repeat the same request. It is saved at no new charge. A message that names a different user means someone logged in as that user in this browser: log in as yourself again, and keep a second login in a private window.
 
 **Your AI app keeps asking before Familiar's tools run.** That question is your app's safety check, so keep it on: for some changes, such as switching combat rule enforcement off, it is the only "are you sure" there is. Approve read tools such as `roll-dice` or `get-world-info` for good; keep the question on for `update-familiar-setting` and any tool that deletes. To approve one tool for good:
 
@@ -422,16 +434,16 @@ Muse Code is Meta's coding agent for the terminal, not the Muse app. You sign in
    On Mac or Linux:
 
    ```
-   curl -fsSL https://dev.meta.ai/install.sh | sh
+   curl -fsSL https://dev.meta.ai/install.sh | bash
    ```
 
    **Expected result:** the install finishes without red error text. Check with `muse --version` in a **new** terminal window (the old one can't see `muse` yet).
 
 2. **Sign in.** In that new window, type `muse login` and press Enter. It shows a sign-in link and a code: press Enter again to open the link in your browser, check that the code there matches, and approve it with your Meta account. Back in the terminal it says **Logged in** and you are at the prompt again.
 
-3. **Add Familiar.** Muse Code has no command that adds an MCP server, so your wizard card gives you one that does it for you: it adds Familiar to Muse Code's settings file, `~/.config/muse/settings.json` (Windows: `%USERPROFILE%\.config\muse\settings.json`). If the `XDG_CONFIG_HOME` variable is set on your computer, Muse Code keeps this file and `AGENTS.md` in the `muse` folder under it instead, and the command follows it. Quit Muse Code first, because it reads that file when it starts. Then copy the command from the card and run it in a terminal. Was Muse Code open while the command ran? Nothing is lost: quit it and start it again.
+3. **Add Familiar.** Your wizard card gives you a command that adds Familiar to Muse Code's settings file, `~/.config/muse/settings.json` (Windows: `%USERPROFILE%\.config\muse\settings.json`), by editing the file itself. It keeps the rest of the file, saves a backup, and you can run it again, for example after a new secret; Muse Code's own `muse mcp add` refuses a server that is already there. If the `XDG_CONFIG_HOME` variable is set on your computer, Muse Code keeps this file and `AGENTS.md` in the `muse` folder under it instead, and the command follows it. Quit Muse Code first, because it reads that file when it starts. Then copy the command from the card and run it in a terminal. Was Muse Code open while the command ran? Nothing is lost: quit it and start it again.
 
-   **Expected result:** no output at all. The command keeps everything else in the file and saves the previous version beside it as `settings.json.bak`. If it can't read the file as Muse Code settings, it changes nothing and says so in one line: fix the file, then run the command again.
+   **Expected result:** no output at all. The command keeps everything else in the file and saves the previous version beside it as `settings.json.bak`. If it can't read the file as Muse Code settings, it changes nothing and says so in one line: fix the file, then run the command again. To check that it worked, run `muse mcp list`: it prints a line that starts with `familiar`.
 
    Prefer to edit the file yourself? Add this entry under the file's servers key:
 
@@ -451,12 +463,16 @@ Muse Code is Meta's coding agent for the terminal, not the Muse app. You sign in
 
 4. **Tell Muse Code when to use Familiar.** Muse Code doesn't show the model Familiar's own instructions, so give it a standing note. Open the file `~/.config/muse/AGENTS.md` (Windows: `%USERPROFILE%\.config\muse\AGENTS.md`), create it if it doesn't exist, and add the short "Familiar (Foundry VTT)" note from your wizard card. Muse Code reads this file when a session starts, so save it before you start a new one.
 
-5. **Verify.** Type `muse` and press Enter. If it first asks whether you trust this folder, choose **Trust and continue**. Inside Muse Code, run `/mcp`: `familiar` should show the status `connected`. Right after the start it can still say `starting`; run `/mcp` again. (There is no check command outside Muse Code.) Then ask: *Use Familiar's get-world-info tool.* If it names your world, you're connected.
+5. **Verify.** Type `muse` and press Enter. On Windows, the first start can open with Muse Code's own sandbox setup: it explains two local Windows accounts it creates or updates and asks Yes or No. Yes lets that setup run; No exits without changing anything. Windows may ask for permission. That screen is Muse Code's, not part of Familiar's setup. If it first asks whether you trust this folder, choose **Trust and continue**. Before you ask it anything, type `/settings` and look at **Contributor mode** under Model: on a subscription it starts switched on, and it shares what Familiar reads from your world with Meta for training; switch it off there if you don't want that. Then run `/mcp`: `familiar` should show the status `connected`. Right after the start it can still say `starting`; run `/mcp` again. Then ask: *Use Familiar's get-world-info tool.* If it names your world, you're connected.
 
-**No Muse Code subscription?** Your account can start on Meta's Contributor model, which lets Meta train on everything Familiar reads from your world, your players' messages included. Type `/models` inside Muse Code to see which model you are on and pick a Standard one.
+**Check Contributor mode before your first game.** On a Muse Code subscription it starts switched on, and it lets Meta train its models on what you send: over Familiar that is everything it reads from your world, your players' messages included. Switch it off under `/settings` → Model → Contributor mode. The setting is saved on this computer only and covers what you send from then on. No Contributor mode row there? Then your account has no such switch: type `/models` to see which model you are on and pick one whose name does not end in `-contributor`.
 
 ---
 
 *Checked against: [code.claude.com/docs](https://code.claude.com/docs/en/mcp), [learn.chatgpt.com/docs](https://learn.chatgpt.com/docs/extend/mcp) (menu and form labels re-read from the English app itself, 26.820, 2026-08-26), [antigravity.google/docs](https://antigravity.google/docs/mcp/), [docs.x.ai/build](https://docs.x.ai/build/features/mcp-servers) (Grok Build, checked 2026-08-25), [dev.meta.ai/docs/muse-code](https://dev.meta.ai/docs/muse-code) (Muse Code, with its [configuration page](https://dev.meta.ai/docs/muse-code/configuration), checked 2026-10-01), [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/develop/connect-local-servers), [nodejs.org](https://nodejs.org/en/download), and Microsoft's execution-policy documentation, 2026-08-24.*
+
+*Re-read 2026-11-22 for plans, menu paths and checks: [support.claude.com](https://support.claude.com/en/articles/10949351) and [code.claude.com/docs](https://code.claude.com/docs/en/setup) (Claude Desktop, Claude Code), [help.openai.com](https://help.openai.com/en/articles/11369540) and [learn.chatgpt.com/docs](https://learn.chatgpt.com/docs/extend/mcp) (ChatGPT, Codex), [antigravity.google/docs](https://antigravity.google/docs/mcp) (Antigravity), [docs.x.ai/build](https://docs.x.ai/build/features/mcp-servers) and [x.ai](https://x.ai/news/grok-build-cli) (Grok Build), [dev.meta.ai/docs/muse-code](https://dev.meta.ai/docs/muse-code/subscriptions) with its [changelog](https://dev.meta.ai/docs/muse-code/changelog) (Muse Code). The ChatGPT app's own labels keep their 2026-08-26 reading.*
+
+*Re-read 2026-12-02 for the Claude Desktop settings layouts and the Antigravity and Grok Build names: [support.claude.com](https://support.claude.com/en/articles/10949351) and [code.claude.com/docs](https://code.claude.com/docs/en/desktop) (Claude Desktop), [antigravity.google/docs](https://antigravity.google/docs/install) (Antigravity App, Antigravity CLI), [docs.grok.com](https://docs.grok.com/build/overview) (Grok Build). The Antigravity CLI command and its answers were checked on agy 1.5.10 the same day.*
 
 *Approval and permission settings checked against: [code.claude.com/docs](https://code.claude.com/docs/en/permissions) (and its [security page](https://code.claude.com/docs/en/security)), [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [antigravity.google/docs](https://antigravity.google/docs/permissions/), [docs.x.ai/build](https://docs.x.ai/build/features/permissions), and [learn.chatgpt.com/docs](https://learn.chatgpt.com/docs/agent-approvals-security) (with its [MCP page](https://learn.chatgpt.com/docs/extend/mcp)), 2026-09-24; [dev.meta.ai/docs/muse-code](https://dev.meta.ai/docs/muse-code/extending) (Muse Code), 2026-10-01.*
