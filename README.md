@@ -8,7 +8,7 @@
 
 # Familiar AI Co-Pilot for Foundry VTT
 
-Familiar is an AI-powered co-pilot module for Foundry VTT. It provides 237 tools across 27 domains, giving your AI assistant direct access to your game world, characters, combat, scenes, journals, audio, and more. It runs a published adventure you have imported; it does not invent the story.
+Familiar is an AI-powered co-pilot module for Foundry VTT. It provides 245 tools across 27 domains, giving your AI assistant direct access to your game world, characters, combat, scenes, journals, audio, and more. It runs a published adventure you have imported; it does not invent the story.
 
 ## Quick Install
 
@@ -70,17 +70,17 @@ https://github.com/Ryanjansen92/familiar-releases/releases/download/beta/module.
 
 **Flexible AI Access**
 - Built-in chat window inside Foundry VTT with streaming responses
-- MCP server for use with external AI clients (Claude Desktop, Claude Code, Codex CLI, the ChatGPT desktop app's Codex tab, Antigravity CLI and Editor, Grok Build CLI, Muse Code)
+- MCP server for use with external AI clients (Claude Desktop, Claude Code, Codex CLI, the ChatGPT desktop app's Codex tab, Antigravity CLI and App, Grok Build CLI, Muse Code)
 - Table Chat: on by default. Players talk to Familiar or to any NPC from the ordinary Foundry chat, under your approval mode, and Familiar posts a short how-to when the world loads
 - Familiar for Players: on by default. Each player gets the Familiar button, the chat window, and the Studio in their own browser, on their own provider key, and changes only what Foundry already lets them change; from Foundry 14.352, and not on The Forge, an image, sound, or clip they make without Upload Files is saved by the GM's own Foundry tab into a folder of their own while the GM is in the game. A player can also connect their own AI app. One switch on the Chat tab, Familiar for Players, turns it off for the whole world
 - Play solo from your own GM login: say which character is yours, or type /solo Bramble, and Familiar runs the table around it
-- Works with 31 AI providers, from cloud APIs to a local model running on your own machine
+- Works with 30 AI providers, from cloud APIs to a local model running on your own machine
 
 ## Supported Providers
 
 **Chat**: OpenRouter, Anthropic, OpenAI, Google, Groq, Mistral, Together AI, DeepSeek, xAI, Cohere, Perplexity, Fireworks AI, Cerebras, SambaNova, NanoGPT, Local / custom server. The local / custom option takes any OpenAI-compatible server.
 
-**Voice**: ElevenLabs, Cartesia, OpenAI TTS, OpenRouter TTS, NanoGPT TTS, Custom TTS
+**Voice**: ElevenLabs, Cartesia, OpenRouter TTS, NanoGPT TTS, Custom TTS
 
 **Image**: OpenAI (GPT Image), fal.ai, Leonardo AI, OpenRouter, NanoGPT, Custom (OpenAI-compatible)
 
@@ -97,7 +97,7 @@ https://github.com/Ryanjansen92/familiar-releases/releases/download/beta/module.
 
 ## License
 
-This module is licensed under the Familiar Licence 1.1 ([LICENSE](LICENSE)). Versions 2.26.0 and earlier shipped under the PolyForm Shield License 1.0.0. The Familiar Licence Terms: https://familiarvtt.com/terms.
+This module is licensed under the Familiar Licence 1.2 ([LICENSE](LICENSE)). The Familiar Licence Terms: https://familiarvtt.com/terms.
 
 Familiar is an independent product. It is not affiliated with, endorsed, sponsored, or approved by Wizards of the Coast LLC. Dungeons & Dragons and D&D are trademarks of Wizards of the Coast LLC.
 
