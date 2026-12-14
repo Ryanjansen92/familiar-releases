@@ -1,21 +1,43 @@
-Familiar Licence 1.1
+Familiar Licence 1.2
 
 Copyright (c) 2026 Ryan Jansen Software, the Netherlands (KVK 42141999).
 
 This licence covers every version of the Familiar module for Foundry VTT and
-of the familiar-vtt MCP server ("the software") that ships with it. Versions
-2.26.0 and earlier stay under the PolyForm Shield License 1.0.0 they shipped
-with.
+of the familiar-vtt MCP server ("the software") that ships with it.
 
 1. What you may do. With a valid licence key you may install and run the
 software for your own games, on your own machines or hosting, for as long as
 your subscription runs or, with a lifetime licence, for as long as you like.
 A trial key gives the same rights for the trial period. Your players may use
-the software at your table under your licence. Your games may be paid games:
-you may charge your players for a seat, a session or a campaign, and stream
-or record your games. What you sell is the game. A licence key covers one
-Foundry VTT server that you open to your players. To run several at the same
-time, buy a licence for each.
+the software at your table under your licence. Your own games are the games
+you run as game master, alone or with a co-game master who helps you run them
+or stands in for you now and then, and the games in which the software is
+game master while you take part in that session yourself, in person or
+online; when a business holds the licence, they are the games its staff run
+for it in the same way. An account that is only logged in does not take
+part, and you take part in one session at a time. A game that another game
+master regularly runs, or that the software runs for someone else while you
+do not take part in it yourself, is theirs, on your server or anywhere else,
+and needs a licence of its own. Your games may be paid games: you may charge
+your players for a seat, a session or a campaign, and stream or record your
+games. What you sell is the game.
+
+A licence key covers every Foundry VTT server you run for your own games. A
+server is one running instance of Foundry VTT: several instances on one
+machine or one hosting account are several servers, and one instance that
+switches between worlds is one. Paid games count per server: a key covers
+one server with paid games open to your players at a time; to run several of
+those at the same time, buy a licence for each. A game is a paid game when
+you, or anyone acting for you, receive money or anything else of value for
+running it or for a place in it, whatever it is called and whoever pays.
+Income from streaming or recording a game does not make it a paid game,
+unless it buys a place in the game. Splitting the actual costs of a game with
+your players does not make it a paid game either: actual costs are money
+spent on that game, such as hosting, AI usage and content bought for it,
+shared without profit, and never your own time. Every server you run for a
+business counts like a server with paid games, paid or not, whoever holds the
+licence; a game is not run for a business only because its stream or
+recording earns money.
 
 2. What you may not do. You may not distribute, sell, sublicense, rent or
 lend the software or a licence key, or sell access to the software itself,
